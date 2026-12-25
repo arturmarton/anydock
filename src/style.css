@@ -24,6 +24,20 @@ body {
   margin: 0;
 }
 
+#app {
+  display: flex;
+  height: 100dvh;
+  min-height: 600px;
+  flex-direction: column;
+}
+
+main {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
 body::before {
   position: fixed;
   inset: 0;
@@ -71,7 +85,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 94px;
+  min-height: 76px;
   padding-left: 18px;
 }
 
@@ -121,7 +135,7 @@ main {
 }
 
 .intro {
-  padding: clamp(32px, 2.36vw, 42px) 20px 34px;
+  padding: 10px 20px 20px;
 }
 
 .eyebrow {
@@ -137,7 +151,7 @@ main {
 .intro h1 {
   margin: 8px 0 10px;
   font-family: var(--heading-font);
-  font-size: clamp(39px, 3.2vw, 57px);
+  font-size: clamp(36px, 2.7vw, 48px);
   font-weight: 700;
   letter-spacing: -.009em;
   line-height: 1.08;
@@ -157,13 +171,18 @@ main {
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, .965fr) minmax(0, 1fr);
-  align-items: start;
+  min-height: 460px;
+  flex: 1;
+  align-items: stretch;
   gap: clamp(22px, 1.85vw, 33px);
-  padding-bottom: 46px;
+  padding-bottom: 24px;
 }
 
 .panel {
+  display: flex;
   min-width: 0;
+  min-height: 0;
+  flex-direction: column;
   padding: 20px;
   border: 1px solid #ffffffd9;
   border-radius: 23px;
@@ -176,7 +195,6 @@ main {
 }
 
 .dock-board {
-  min-height: 479px;
   background: linear-gradient(155deg, #fbfcfce8, #fcfcfbfa);
   box-shadow: 0 13px 36px #2b444416, inset 0 1px 0 #fff;
 }
@@ -228,6 +246,7 @@ main {
   display: grid;
   width: calc(100% - 12px);
   min-height: 163px;
+  flex: 1;
   justify-items: center;
   align-content: center;
   margin: 36px 6px 0;
@@ -336,7 +355,13 @@ main {
 
 .items {
   display: grid;
+  min-height: 0;
+  flex: 1;
+  align-content: start;
+  grid-auto-rows: max-content;
   gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin-top: 26px;
 }
 
@@ -351,6 +376,27 @@ main {
   border-radius: 16px;
   background: linear-gradient(115deg, #fbfcfccc, #f7f8f8b3);
   box-shadow: 0 2px 4px #1d343b10;
+}
+
+.item-card-image {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr) auto;
+}
+
+.item-thumbnail {
+  display: block;
+  width: 144px;
+  height: 144px;
+  border-radius: 10px;
+  background: #e6f2ef;
+  object-fit: contain;
+}
+
+.item-name.item-name-text {
+  max-height: 7.5em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .item-mark {
@@ -394,8 +440,7 @@ main {
   white-space: nowrap;
 }
 
-a.item-name,
-button.item-name:hover {
+a.item-name {
   color: var(--teal-dark);
   text-decoration: underline;
 }
@@ -510,8 +555,7 @@ dialog p {
   line-height: 1.5;
 }
 
-.input-row,
-.preview-actions {
+.input-row {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -524,26 +568,6 @@ dialog p {
   border-radius: 9px;
   color: inherit;
   background: #fff;
-}
-
-#preview-dialog {
-  width: min(calc(100% - 32px), 640px);
-}
-
-.preview-image {
-  display: block;
-  max-width: 100%;
-  max-height: 57vh;
-  margin: 0 auto 18px;
-  border-radius: 8px;
-  object-fit: contain;
-}
-
-.preview-text {
-  max-height: 50vh;
-  overflow: auto;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
 }
 
 .dialog-message {
@@ -635,6 +659,11 @@ dialog p {
       url('./assets/harbor.webp') right top / auto 720px no-repeat;
   }
 
+  #app {
+    height: auto;
+    min-height: 100dvh;
+  }
+
   .topbar,
   main {
     max-width: 620px;
@@ -667,7 +696,7 @@ dialog p {
   }
 
   .intro {
-    padding: 25px 0 25px;
+    padding: 8px 0 18px;
   }
 
   .eyebrow {
@@ -689,6 +718,8 @@ dialog p {
   }
 
   .workspace {
+    min-height: 0;
+    flex: none;
     grid-template-columns: 1fr;
     gap: 16px;
     padding-bottom: 25px;
@@ -699,8 +730,12 @@ dialog p {
     border-radius: 19px;
   }
 
+  .compose-card {
+    min-height: 380px;
+  }
+
   .dock-board {
-    min-height: auto;
+    height: clamp(360px, 65dvh, 600px);
   }
 
   .panel-heading {
@@ -842,5 +877,23 @@ dialog p {
 @media (prefers-reduced-motion: reduce) {
   .toast {
     transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .item-card-image {
+    grid-template-columns: 120px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .item-thumbnail {
+    grid-row: span 2;
+    width: 120px;
+    height: 120px;
+  }
+
+  .item-card-image .item-actions {
+    grid-column: 2;
+    justify-self: start;
   }
 }

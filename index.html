@@ -89,7 +89,7 @@
                 <p>Shared items available on your devices.</p>
               </div>
             </header>
-            <div id="items" class="items"></div>
+            <div id="items" class="items" role="region" aria-label="Shared items" tabindex="0"></div>
           </section>
         </div>
       </main>
@@ -115,30 +115,6 @@
           <button class="primary-button" type="submit">Save settings</button>
           <p class="dialog-message" id="settings-message" role="status"></p>
         </form>
-      </dialog>
-
-      <dialog id="preview-dialog" aria-labelledby="preview-title">
-        <div class="dialog-header">
-          <h2 id="preview-title"></h2>
-          <button type="button" class="icon-button" id="preview-close" aria-label="Close preview">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m5 5 14 14M19 5 5 19"/>
-            </svg>
-          </button>
-        </div>
-        <div id="preview-content"></div>
-        <div class="preview-actions">
-          <button type="button" class="primary-button" id="preview-copy">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="8" y="8" width="11" height="12" rx="1.5"/>
-              <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>
-            </svg>
-            <span></span>
-          </button>
-        </div>
-        <p class="dialog-message" id="preview-message" role="status"></p>
       </dialog>
 
       <div class="toast" id="toast" role="status"></div>

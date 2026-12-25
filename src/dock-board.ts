@@ -12,7 +12,7 @@ const EMPTY_BOARD = `
   </div>
 `;
 
-export function bindDockBoard(openPreview: (item: DockItem) => void) {
+export function bindDockBoard() {
   const board = getElement('#items');
   let items: DockItem[] = [];
 
@@ -31,9 +31,6 @@ export function bindDockBoard(openPreview: (item: DockItem) => void) {
 
     try {
       switch (button.dataset.action) {
-        case 'preview':
-          openPreview(item);
-          break;
         case 'delete':
           await removeItem(item.id);
           showToast('Removed from the dock.');
@@ -80,10 +77,13 @@ function renderItemCard(item: DockItem) {
   const expiresAt = new Date(item.expiresAt).toLocaleString();
 
   return `
-    <article class="item-card" data-id="${escapeHtml(item.id)}">
-      <span class="item-mark item-mark-${kind.toLowerCase()}">${icon(itemIcons[kind], 29)}</span>
+    <article class="item-card${kind === 'Image' ? ' item-card-image' : ''}" data-id="${escapeHtml(item.id)}">
+      ${kind === 'Image' ? `
+        <img class="item-thumbnail" src="${itemFileUrl(item.id)}" alt="${escapeHtml(title)}"
+          loading="lazy" decoding="async" width="144" height="144">
+      ` : `<span class="item-mark item-mark-${kind.toLowerCase()}">${icon(itemIcons[kind], 29)}</span>`}
       <div class="item-details">
-        ${renderItemName(item, title, kind)}
+        ${renderItemName(item, title)}
         <div class="item-meta">
           <span>${kind}</span>
           ${item.kind === 'file' ? `<span>${formatSize(item.size)}</span>` : ''}
@@ -106,7 +106,7 @@ function getDisplayKind(item: DockItem) {
   return item.type.startsWith('image/') ? 'Image' : 'File';
 }
 
-function renderItemName(item: DockItem, title: string, kind: keyof typeof itemIcons) {
+function renderItemName(item: DockItem, title: string) {
   const label = escapeHtml(title);
   const link = item.kind === 'text' ? getWebLink(item.text.trim()) : null;
   const attributes = `class="item-name" title="${label}"`;
@@ -117,8 +117,8 @@ function renderItemName(item: DockItem, title: string, kind: keyof typeof itemIc
     `;
   }
 
-  if (kind === 'Text' || kind === 'Image') {
-    return `<button ${attributes} type="button" data-action="preview">${label}</button>`;
+  if (item.kind === 'text') {
+    return `<span class="item-name item-name-text">${escapeHtml(item.text)}</span>`;
   }
 
   return `<span ${attributes}>${label}</span>`;
